@@ -20,7 +20,7 @@ export const site = {
   location: "Jakarta and Tangerang Selatan, Indonesia",
   graduation: "June 2027",
   photo: {
-    src: "/images/profile.png",
+    src: "/images/profile-cutout.png",
     alt: "Bryan laughing with one hand over his eyes, wearing a cream and orange varsity jacket over a black T-shirt.",
   },
   cv: "/CV Bryan Santosa_NEW.pdf",
@@ -44,6 +44,20 @@ export const site = {
     },
     { school: "SMAK 5 PENABUR Jakarta", period: "2020 to 2023" },
   ] satisfies Education[],
+  outsidePhotos: [
+    {
+      src: "/images/badminton.jpeg",
+      alt: "About seventeen friends posing together on a green indoor badminton court, some holding rackets.",
+      width: 4080,
+      height: 2296,
+    },
+    {
+      src: "/images/cat.jpeg",
+      alt: "A young ginger cat sitting against a textured wall in the sun, head tilted.",
+      width: 1200,
+      height: 1600,
+    },
+  ],
   outsideWork:
     "Outside work: badminton, chasing better headphones, collecting memes and negotiating with cats.",
   skills: [
@@ -59,6 +73,7 @@ export const site = {
         "Flask",
         "Laravel",
         "PHP",
+        "OutSystems"
       ],
     },
     { name: "Data", items: ["MySQL", "Supabase"] },

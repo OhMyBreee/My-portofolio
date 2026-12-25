@@ -36,9 +36,80 @@
   }
 }
 
+/* Hero: masked grid, pointer spotlight, outlined name, cut-out figure */
+.hero-grid,
+.hero-spotlight {
+  position: absolute;
+  inset: 0;
+  z-index: -10;
+  pointer-events: none;
+  background-size: 56px 56px;
+}
+
+.hero-grid {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.06) 1px, transparent 1px);
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 100%);
+}
+
+.hero-spotlight {
+  --mx: 50%;
+  --my: 40%;
+  opacity: 0;
+  transition: opacity 300ms ease;
+  background-image:
+    linear-gradient(to right, rgb(251 146 60 / 0.45) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(251 146 60 / 0.45) 1px, transparent 1px);
+  mask-image: radial-gradient(220px circle at var(--mx) var(--my), #000, transparent 100%);
+}
+
+.hero-name-outline {
+  -webkit-text-stroke: 1.5px rgb(255 255 255 / 0.4);
+}
+
+.hero-figure {
+  mask-image: linear-gradient(to bottom, #000 78%, transparent 100%);
+}
+
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
+  }
+
+  .hero-name-line {
+    animation: hero-reveal 800ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .hero-name-line + .hero-name-line {
+    animation-delay: 100ms;
+  }
+  .hero-figure {
+    animation: hero-rise 800ms 150ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .hero-copy {
+    animation: hero-rise 700ms 300ms ease-out both;
+  }
+}
+
+@keyframes hero-reveal {
+  from {
+    clip-path: inset(100% 0 0 0);
+    transform: translateY(0.15em);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+    transform: none;
+  }
+}
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
   }
 }
 

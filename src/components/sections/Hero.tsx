@@ -1,25 +1,65 @@
 import Image from "next/image";
-import { WaveCanvas } from "@/components/ui/wavy-background";
+import { HeroSpotlight } from "@/components/HeroSpotlight";
 import { Container, buttonStyles } from "@/components/ui/primitives";
 import { site } from "@/content/site";
 
 export function Hero() {
+  const [first, ...rest] = site.name.split(" ");
+
   return (
-    <section className="relative overflow-hidden pt-16" aria-labelledby="hero-heading">
-      <WaveCanvas />
-      {/* Darkening layer keeps text over the waves readable. */}
-      <div aria-hidden="true" className="absolute inset-0 bg-neutral-950/70" />
-      <Container className="relative flex min-h-[calc(100svh-4rem)] flex-col-reverse items-center justify-center gap-10 py-16 md:flex-row md:justify-between">
-        <div className="max-w-xl text-center md:text-left">
-          <p className="text-lg font-medium text-orange-400">{site.name}</p>
+    <section
+      aria-labelledby="hero-heading"
+      className="relative isolate overflow-hidden pt-16 lg:min-h-[max(100svh,44rem)]"
+    >
+      {/* Background: faint grid faded at the edges, a pointer spotlight and an orange glow. */}
+      <div aria-hidden="true" className="hero-grid" />
+      <HeroSpotlight />
+      <div
+        aria-hidden="true"
+        className="absolute left-1/2 top-[30%] -z-10 h-[28rem] w-[28rem] -translate-x-1/2 rounded-full bg-orange-600/25 blur-[110px] lg:left-auto lg:right-[6%] lg:top-[22%] lg:h-[36rem] lg:w-[36rem] lg:translate-x-0"
+      />
+
+      {/* Giant name. The cut-out photo stands in front of it. */}
+      <p
+        aria-hidden="true"
+        className="hero-name pointer-events-none relative z-0 mt-10 select-none text-center font-black uppercase leading-[0.82] tracking-[-0.045em] text-[clamp(4.25rem,19vw,14rem)] lg:absolute lg:inset-x-0 lg:top-[16%] lg:mt-0"
+      >
+        <span className="hero-name-line block bg-gradient-to-b from-white to-white/55 bg-clip-text text-transparent">
+          {first}
+        </span>
+        <span className="hero-name-line hero-name-outline block text-transparent">
+          {rest.join(" ")}
+        </span>
+      </p>
+
+      <div className="hero-figure relative z-10 mx-auto -mt-[9vw] aspect-[591/766] w-[66%] max-w-[22rem] sm:-mt-12 lg:absolute lg:bottom-0 lg:right-[5%] lg:mt-0 lg:h-[min(80svh,44rem)] lg:w-auto lg:max-w-none xl:right-[10%]">
+        <Image
+          src={site.photo.src}
+          alt={site.photo.alt}
+          fill
+          priority
+          sizes="(min-width: 1024px) 560px, (min-width: 640px) 352px, 66vw"
+          className="object-contain object-bottom"
+        />
+      </div>
+
+      {/* Darkens the lower part so the text stays readable over the name. */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-10 hidden h-3/5 bg-gradient-to-t from-neutral-950 via-neutral-950/80 to-transparent lg:block"
+      />
+
+      <Container className="relative z-20 pb-16 pt-8 lg:absolute lg:inset-x-0 lg:bottom-0 lg:pb-20">
+        <div className="hero-copy mx-auto max-w-md text-center lg:mx-0 lg:text-left">
           <h1
             id="hero-heading"
-            className="mt-3 text-4xl font-semibold leading-tight text-white sm:text-5xl"
+            className="text-3xl font-semibold leading-tight text-white sm:text-4xl"
           >
+            <span className="sr-only">{site.name}: </span>
             {site.headline}
           </h1>
-          <p className="mt-5 text-lg text-neutral-200">{site.intro}</p>
-          <div className="mt-8 flex flex-wrap justify-center gap-3 md:justify-start">
+          <p className="mt-4 text-lg text-neutral-200">{site.intro}</p>
+          <div className="mt-8 flex flex-wrap justify-center gap-3 lg:justify-start">
             <a href="#projects" className={buttonStyles.primary}>
               See projects
             </a>
@@ -27,16 +67,6 @@ export function Hero() {
               Download CV
             </a>
           </div>
-        </div>
-        <div className="relative aspect-[4/5] w-56 shrink-0 overflow-hidden rounded-lg bg-white sm:w-72">
-          <Image
-            src={site.photo.src}
-            alt={site.photo.alt}
-            fill
-            priority
-            sizes="(min-width: 640px) 288px, 224px"
-            className="origin-[55%_100%] scale-125 object-cover object-[55%_50%]"
-          />
         </div>
       </Container>
     </section>

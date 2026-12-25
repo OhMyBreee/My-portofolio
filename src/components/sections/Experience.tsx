@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { ArrowUpRight, Play } from "lucide-react";
 import { Section, Tags, TextLink } from "@/components/ui/primitives";
 import { internships, mentoring, type ExperienceItem } from "@/content/experience";
 
@@ -15,6 +16,37 @@ function Item({ item }: { item: ExperienceItem }) {
           <div className="mt-4">
             <Tags items={item.tools} />
           </div>
+        )}
+        {item.video && (
+          <a
+            href={item.video.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group mt-6 block max-w-md overflow-hidden rounded-lg border border-white/10 hover:border-orange-400"
+          >
+            <span className="relative block aspect-video">
+              <Image
+                src={item.video.thumbnail}
+                alt=""
+                fill
+                sizes="(min-width: 768px) 448px, 100vw"
+                className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+              />
+              <span className="absolute inset-0 flex items-center justify-center bg-neutral-950/30">
+                <span className="flex h-14 w-14 items-center justify-center rounded-full bg-orange-500 text-neutral-950 shadow-lg">
+                  <Play aria-hidden="true" className="ml-0.5 h-6 w-6 fill-current" />
+                </span>
+              </span>
+            </span>
+            <span className="flex min-h-11 items-center justify-between gap-3 px-4 py-3 font-medium text-white group-hover:text-orange-300">
+              {item.video.title}
+              <span className="flex items-center gap-1 text-neutral-400">
+                YouTube
+                <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+              </span>
+            </span>
+            <span className="sr-only"> (opens in a new tab)</span>
+          </a>
         )}
         {item.link && (
           <TextLink href={item.link.href} className="mt-2">

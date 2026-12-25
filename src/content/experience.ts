@@ -5,6 +5,8 @@ export type ExperienceItem = {
   summary: string;
   tools?: string[];
   link?: { label: string; href: string };
+  /** A video shown as a clickable thumbnail that opens on YouTube. */
+  video?: { title: string; href: string; thumbnail: string };
   image?: { src: string; alt: string; width: number; height: number };
 };
 
@@ -17,9 +19,10 @@ export const internships: ExperienceItem[] = [
     summary:
       "I build features for managing budgets and the stock of PCs, laptops, accessories and software licences.",
     tools: ["OutSystems", "SQL", "REST API", "Excel"],
-    link: {
-      label: "Watch the internship video",
+    video: {
+      title: "Watch my internship video",
       href: "https://www.youtube.com/watch?v=ZO_ZWPLZLSo",
+      thumbnail: "https://i.ytimg.com/vi/ZO_ZWPLZLSo/maxresdefault.jpg",
     },
     image: {
       src: "/images/internship-team.jpeg",
@@ -43,6 +46,12 @@ export const mentoring: ExperienceItem[] = [
     period: "2024",
     summary:
       "I guided first-year students through orientation and their first-year programme.",
+    image: {
+      src: "/images/freshmen-chaperone.jpeg",
+      alt: "A classroom of first-year students in white shirts holding up four fingers, with chaperones in teal shirts at the back in front of an orange wall.",
+      width: 4032,
+      height: 3024,
+    },
   },
 ];
 

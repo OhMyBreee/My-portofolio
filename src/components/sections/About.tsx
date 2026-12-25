@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Section, TextLink } from "@/components/ui/primitives";
 import { site } from "@/content/site";
 
@@ -11,6 +12,19 @@ export function About() {
           ))}
           <TextLink href={site.links.design}>See my design portfolio</TextLink>
           <p className="text-neutral-300">{site.outsideWork}</p>
+          <div className="grid grid-cols-[2fr_1fr] gap-3 pt-2">
+            {site.outsidePhotos.map((photo) => (
+              <Image
+                key={photo.src}
+                src={photo.src}
+                alt={photo.alt}
+                width={photo.width}
+                height={photo.height}
+                sizes="(min-width: 768px) 320px, 66vw"
+                className="h-40 w-full rounded-lg object-cover sm:h-48"
+              />
+            ))}
+          </div>
         </div>
         <div>
           <h3 className="font-semibold text-white">Education</h3>
