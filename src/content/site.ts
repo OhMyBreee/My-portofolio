@@ -33,7 +33,7 @@ export const site = {
     design: "https://bukanbryan.my.canva.site/",
   },
   about: [
-    "I study Computer Science at BINUS University, specialising in intelligent systems, with a GPA of 3.86 out of 4.00. I expect to graduate in June 2027.",
+    "I study Computer Science at BINUS University, specialising in intelligent systems, with a GPA of 3.87 out of 4.00. I expect to graduate in June 2027.",
     "I also have a long background in design: visual communication, branding and UI/UX prototyping.",
   ],
   education: [
@@ -44,31 +44,6 @@ export const site = {
     },
     { school: "SMAK 5 PENABUR Jakarta", period: "2020 to 2023" },
   ] satisfies Education[],
-  outsidePhotos: [
-    {
-      src: "/images/badminton.jpeg",
-      alt: "About seventeen friends posing together on a green indoor badminton court, some holding rackets.",
-      caption: "Badminton nights",
-      width: 4080,
-      height: 2296,
-    },
-    {
-      src: "/images/cat.jpeg",
-      alt: "A young ginger cat sitting against a textured wall in the sun, head tilted.",
-      caption: "Negotiations ongoing",
-      width: 1200,
-      height: 1600,
-    },
-    {
-      src: "/images/canele.jpeg",
-      alt: "A tray of dark caramelised canelés on a bakery shelf, with a handwritten Classic Canelé label.",
-      caption: "Canelés, Kaori's favourite in Your Lie in April",
-      width: 3120,
-      height: 4160,
-    },
-  ],
-  outsideWork:
-    "Outside work: badminton, chasing better headphones, collecting memes and negotiating with cats.",
   skills: [
     { name: "Machine learning", items: ["Python", "PyTorch", "TensorFlow"] },
     {
@@ -98,5 +73,6 @@ export const navLinks = [
   { href: "/#projects", label: "Projects" },
   { href: "/#experience", label: "Experience" },
   { href: "/#about", label: "About" },
+  { href: "/hobbies", label: "Hobbies" },
   { href: "/#contact", label: "Contact" },
 ];

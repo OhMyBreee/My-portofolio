@@ -1,7 +1,7 @@
 import { Brain, Code2, Database, Globe, PenTool } from "lucide-react";
 import { BlurFade } from "@/components/motion/BlurFade";
 import { StaggerItem, StaggerList } from "@/components/motion/Stagger";
-import { VelocityMarquee } from "@/components/motion/VelocityMarquee";
+import { LogoCloud } from "@/components/motion/LogoCloud";
 import { Section } from "@/components/ui/primitives";
 import { site } from "@/content/site";
 
@@ -42,10 +42,7 @@ export function Skills() {
           );
         })}
       </div>
-      <VelocityMarquee
-        items={all}
-        className="hero-name-outline mt-16 select-none text-5xl font-black uppercase tracking-tight text-transparent sm:text-7xl"
-      />
+      <LogoCloud names={all} />
     </Section>
   );
 }

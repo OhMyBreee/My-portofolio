@@ -1,6 +1,6 @@
-import { ArrowUpRight, GraduationCap } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, ArrowUpRight, GraduationCap, Headphones } from "lucide-react";
 import { BlurFade } from "@/components/motion/BlurFade";
-import { PhotoStack } from "@/components/motion/PhotoStack";
 import { Section } from "@/components/ui/primitives";
 import { site } from "@/content/site";
 
@@ -30,9 +30,25 @@ export function About() {
             </a>
           </BlurFade>
           <BlurFade delay={0.2}>
-            <p className="text-neutral-300">{site.outsideWork}</p>
+            <Link
+              href="/hobbies"
+              className="spotlight-card group relative mt-4 flex items-center gap-4 rounded-lg border border-white/10 bg-neutral-900/50 p-5"
+            >
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-orange-500/15 text-orange-400 transition-transform duration-300 group-hover:rotate-[-10deg] group-hover:scale-110">
+                <Headphones aria-hidden="true" className="h-6 w-6" />
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block font-semibold text-white">Outside work</span>
+                <span className="block text-base text-neutral-300">
+                  Badminton, IEMs, anime, Japanese music, games and cats.
+                </span>
+              </span>
+              <ArrowRight
+                aria-hidden="true"
+                className="h-5 w-5 shrink-0 text-orange-400 transition-transform duration-300 group-hover:translate-x-1"
+              />
+            </Link>
           </BlurFade>
-          <PhotoStack photos={site.outsidePhotos} />
         </div>
 
         <BlurFade delay={0.1}>
