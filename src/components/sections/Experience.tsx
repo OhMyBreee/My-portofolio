@@ -29,7 +29,7 @@ function Item({ item }: { item: ExperienceItem }) {
           width={item.image.width}
           height={item.image.height}
           sizes="(min-width: 768px) 240px, 100vw"
-          className="aspect-[4/3] w-full rounded-xl object-cover md:w-60"
+          className="aspect-[4/3] w-full rounded-lg object-cover md:w-60"
         />
       )}
     </li>

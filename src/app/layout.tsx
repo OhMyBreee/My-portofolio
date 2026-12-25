@@ -57,7 +57,7 @@ export default function RootLayout({
         </a>
         <Navbar name={site.name} links={navLinks} />
         <main id="main">{children}</main>
-        <footer className="border-t border-white/10 py-8 text-center text-sm text-neutral-400">
+        <footer className="border-t border-white/10 py-8 text-center text-neutral-400">
           © {new Date().getFullYear()} {site.name}
         </footer>
       </body>

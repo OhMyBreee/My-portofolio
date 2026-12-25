@@ -113,7 +113,7 @@ export default async function ProjectPage({ params }: { params: Params }) {
                       href={credit.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-orange-400 underline underline-offset-4"
+                      className="inline-flex min-h-11 items-center text-orange-400 underline underline-offset-4"
                     >
                       {credit.text}
                       <span className="sr-only"> (opens in a new tab)</span>

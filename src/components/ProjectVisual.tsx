@@ -15,7 +15,7 @@ export function ProjectVisual({
     return (
       <div
         className={cn(
-          "relative flex aspect-[4/3] items-center justify-center overflow-hidden rounded-xl",
+          "relative flex aspect-[4/3] items-center justify-center overflow-hidden rounded-lg",
           visual.light ? "bg-neutral-100" : "bg-neutral-900",
           className
         )}
@@ -37,14 +37,14 @@ export function ProjectVisual({
       role="img"
       aria-label={visual.label}
       className={cn(
-        "flex aspect-[4/3] items-center justify-center rounded-xl border border-white/10 bg-neutral-900 p-6",
+        "flex aspect-[4/3] items-center justify-center rounded-lg border border-white/10 bg-neutral-900 p-6",
         className
       )}
     >
       <ol className="flex w-full max-w-xs flex-col items-stretch gap-2" aria-hidden="true">
         {visual.steps.map((step, index) => (
           <li key={step} className="flex flex-col items-center gap-2">
-            <span className="w-full rounded-lg border border-white/15 bg-neutral-950 px-3 py-2 text-center text-sm text-neutral-200">
+            <span className="w-full rounded-lg border border-white/15 bg-neutral-950 px-3 py-2 text-center text-neutral-200">
               {step}
             </span>
             {index < visual.steps.length - 1 && (

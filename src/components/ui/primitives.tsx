@@ -90,7 +90,7 @@ export function Tags({ items, label = "Tools" }: { items: string[]; label?: stri
       {items.map((item) => (
         <li
           key={item}
-          className="rounded-lg border border-white/10 px-2.5 py-1 text-sm text-neutral-300"
+          className="rounded-lg border border-white/10 px-2.5 py-1 text-neutral-300"
         >
           {item}
         </li>

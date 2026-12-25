@@ -36,7 +36,7 @@ export function Navbar({ name, links }: { name: string; links: NavLink[] }) {
             <li key={link.href}>
               <Link
                 href={link.href}
-                className="flex min-h-11 items-center rounded-md px-3 text-neutral-200 hover:text-orange-400"
+                className="flex min-h-11 items-center rounded-lg px-3 text-neutral-200 hover:text-orange-400"
               >
                 {link.label}
               </Link>
@@ -46,7 +46,7 @@ export function Navbar({ name, links }: { name: string; links: NavLink[] }) {
 
         <button
           type="button"
-          className="flex h-11 w-11 items-center justify-center rounded-md text-white md:hidden"
+          className="flex h-11 w-11 items-center justify-center rounded-lg text-white md:hidden"
           aria-expanded={open}
           aria-controls="mobile-menu"
           aria-label={open ? "Close menu" : "Open menu"}

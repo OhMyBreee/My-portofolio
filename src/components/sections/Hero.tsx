@@ -28,14 +28,14 @@ export function Hero() {
             </a>
           </div>
         </div>
-        <div className="relative aspect-square w-56 shrink-0 overflow-hidden rounded-xl bg-white sm:w-72">
+        <div className="relative aspect-[4/5] w-56 shrink-0 overflow-hidden rounded-lg bg-white sm:w-72">
           <Image
             src={site.photo.src}
             alt={site.photo.alt}
             fill
             priority
             sizes="(min-width: 640px) 288px, 224px"
-            className="object-cover object-[50%_70%]"
+            className="origin-[55%_100%] scale-125 object-cover object-[55%_50%]"
           />
         </div>
       </Container>
