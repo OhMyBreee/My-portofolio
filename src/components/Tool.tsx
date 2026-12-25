@@ -53,7 +53,7 @@ const ReviewCard = ({
 export default function ToolsSkills() {
   return (
     <section
-      id="skills"
+      id="tools"
       className=" text-white"
     >
       <h3 className="text-3xl font-bold text-center mb-5 text-orange-400">

@@ -1,11 +1,11 @@
 "use client";
 
-import { motion , AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence } from "motion/react";
+import { Navbar } from "@/components/Navbar";
 import { Github, Linkedin, Mail, Instagram} from "lucide-react";
 // Assuming Magic UI + Aceternity UI components are installed
 import { SiLeetcode } from "react-icons/si";
 import { Card } from "@/components/ui/card";
-import { ShimmerButton } from "@/components/ui/shimmer-button";
 // import { RippleButton } from "@/components/ui/ripple-button";
 import { WavyBackground } from "@/components/ui/wavy-background";
 import { FlipWords } from "@/components/ui/flip-words";
@@ -46,18 +46,15 @@ export default function Home() {
   useOutsideClick(ref, () => setActive(null));
   return (
     <main className="bg-gradient-to-br from-black via-[#0a0a1a] to-[#1a0a0a] min-h-screen text-gray-200">
-      {/* Navbar */}
-      <nav className="fixed top-0 left-0 w-full h-auto backdrop-blur-lg bg-white/5 border-b border-white/10 z-50">
-        <div className="max-w-6xl mx-auto flex items-center justify-between p-4">
-          <h1 className="text-2xl font-bold text-orange-500">Bryan Santosa</h1>
-          <ul className="hidden md:flex gap-8 font-medium">
-            <li><a href="#about" className="hover:text-orange-400">About</a></li>
-            <li><a href="#skills" className="hover:text-orange-400">Skills</a></li>
-            <li><a href="#projects" className="hover:text-orange-400">Projects</a></li>
-            <li><a href="#contact" className="hover:text-orange-400">Contact</a></li>
-          </ul>
-        </div>
-      </nav>
+      <Navbar
+        name="Bryan Santosa"
+        links={[
+          { href: "#about", label: "About" },
+          { href: "#skills", label: "Skills" },
+          { href: "#projects", label: "Projects" },
+          { href: "#contact", label: "Contact" },
+        ]}
+      />
       {/* <div className="h-96 relative w-full overflow-hidden bg-slate-900 flex flex-col items-center justify-center rounded-lg">
       <div className="absolute inset-0 w-full h-full bg-slate-900 z-20 [mask-image:radial-gradient(transparent,white)] pointer-events-none" />
  
@@ -72,8 +69,8 @@ export default function Home() {
       {/* Hero */}
       <WavyBackground
       id="hero"
-      className="relative flex flex-col md:flex-row items-center justify-center h-screen px-6 w-screen 
-                bg-aurora bg-[length:200%_200%] "
+      containerClassName="relative min-h-svh h-auto w-full overflow-hidden pt-16"
+      className="flex w-full max-w-5xl flex-col items-center justify-center px-6 py-12 md:flex-row"
       colors = {["#141414","#FF6C00","#333333","#FFA500","#6B2400"]}
     >
 
@@ -92,9 +89,9 @@ export default function Home() {
           {/* <span className="font-semibold"> AI development</span> and
           <span className="font-semibold"> Full-Stack development</span>. */}
         </p>
-        <a href="#about"><ShimmerButton className=" bg-orange-500 text-white shadow-lg" >
+        <a href="#about" className="inline-flex min-h-11 items-center rounded-full bg-orange-500 px-6 py-3 font-medium text-black hover:bg-orange-400">
           Start Exploring
-        </ShimmerButton></a>
+        </a>
       </motion.div>
 
       <motion.div
@@ -106,7 +103,7 @@ export default function Home() {
         <Card className="backdrop-blur-xl bg-white/5 border border-white/10 rounded-full p-4 w-64 h-64 overflow-hidden relative ">
           <Image
             src={myPicture}
-            alt="" // Alt text is required!
+            alt="Bryan Santosa"
             className="object-cover rounded-full p-4"
             fill
           />
@@ -114,17 +111,14 @@ export default function Home() {
       </motion.div>
 
       {/* Optional glassy overlay */}
-      <div className="absolute inset-0 bg-black/40 backdrop-blur-sm"></div>
+      
     </WavyBackground>
 
       {/* About */}
-      <section
-          id="about"
-          className=" px-6 w-full mx-auto bg-gradient-to-b from-[#000000] to-[#20160e]"
-        >
+      <div className=" px-6 w-full mx-auto bg-gradient-to-b from-[#000000] to-[#20160e]">
           {/* <h3 className=" bg-gradient-to-b from-orange-200 to-orange-500 bg-clip-text text-transparent text-2xl font-bold sm:text-7xl text-center mb-5">About me</h3> */}
           <AboutBentoSection></AboutBentoSection>
-        </section>
+        </div>
 
 
 
@@ -142,7 +136,7 @@ export default function Home() {
         id="projects"
         className="w-full mx-auto bg-gradient-to-b from-[#1d1612] to-[#060409] "
       >
-        <div className="relative flex h-[50rem] w-full items-center justify-center overflow-hidden rounded-xl">
+        <div className="relative flex w-full items-center justify-center overflow-hidden py-16">
     {/* Background grid */}
     <div
       className={cn(
@@ -263,13 +257,14 @@ export default function Home() {
           </div>
         ) : null}
       </AnimatePresence>
-      <ul className="max-w-2xl mx-auto w-full gap-4">
+      <div className="max-w-2xl mx-auto w-full gap-4">
         {cards.map((card) => (
-          <motion.div
+          <motion.button
+            type="button"
             layoutId={`card-${card.title}-${id}`}
             key={`card-${card.title}-${id}`}
             onClick={() => setActive(card)}
-            className="group p-4 flex flex-col md:flex-row justify-between items-center 
+            className="group w-full text-left p-4 flex flex-col md:flex-row justify-between items-center 
                       rounded-xl cursor-pointer
                       bg-transparent hover:bg-white text-white hover:text-neutral-800"
           >
@@ -300,15 +295,15 @@ export default function Home() {
               </div>
             </div>
 
-            <motion.button
+            <motion.span
               layoutId={`button-${card.title}-${id}`}
               className="px-4 py-2 text-sm rounded-full font-bold bg-gray-100 hover:bg-green-500 hover:text-white text-black mt-4 md:mt-0"
             >
               {card.ctaText}
-            </motion.button>
-          </motion.div>
+            </motion.span>
+          </motion.button>
         ))}
-      </ul>
+      </div>
 
       </div> 
     </section>
@@ -320,11 +315,11 @@ export default function Home() {
         <h3 className="text-3xl font-bold mb-8 text-orange-400">Contact Me</h3>
         <p className="mb-6">Aspiring programmer based in Jakarta and Tangerang Selatan.</p>
         <div className="flex justify-center gap-6 mb-6">
-          <a href="mailto:bryan98market@gmail.com" className="hover:text-orange-400"><Mail /></a>
-          <a href="https://instagram.com/breee.avi" target="_blank" className="hover:text-orange-400"><Instagram /></a>
-          <a href="https://github.com/OhMyBreee" target="_blank" className="hover:text-orange-400"><Github /></a>
-          <a href="https://www.linkedin.com/in/bryansantosa/" target="_blank" className="hover:text-orange-400"><Linkedin /></a>
-          <a href="https://leetcode.com/u/BukanBryan/" 
+          <a href="mailto:bryan98market@gmail.com" aria-label="Email" className="hover:text-orange-400"><Mail /></a>
+          <a href="https://instagram.com/breee.avi" aria-label="Instagram" target="_blank" className="hover:text-orange-400"><Instagram /></a>
+          <a href="https://github.com/OhMyBreee" aria-label="GitHub" target="_blank" className="hover:text-orange-400"><Github /></a>
+          <a href="https://www.linkedin.com/in/bryansantosa/" aria-label="LinkedIn" target="_blank" className="hover:text-orange-400"><Linkedin /></a>
+          <a href="https://leetcode.com/u/BukanBryan/" aria-label="LeetCode" 
             target="_blank" 
             rel="noopener noreferrer"
             className="hover:text-yellow-500">
@@ -338,9 +333,9 @@ export default function Home() {
             target="_blank" 
             rel="noopener noreferrer"
           >
-            <ShimmerButton className="bg-orange-500 text-white shadow-lg hover:bg-orange-600 px-6 py-3 rounded-lg">
+            <span className="inline-flex min-h-11 items-center rounded-full bg-orange-500 px-6 py-3 font-medium text-black hover:bg-orange-400">
               Download my CV
-            </ShimmerButton>
+            </span>
           </a>
         </div>
       </section>
