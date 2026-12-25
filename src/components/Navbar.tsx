@@ -34,12 +34,12 @@ export function Navbar({ name, links }: { name: string; links: NavLink[] }) {
         <ul className="hidden gap-2 md:flex">
           {links.map((link) => (
             <li key={link.href}>
-              <a
+              <Link
                 href={link.href}
                 className="flex min-h-11 items-center rounded-md px-3 text-neutral-200 hover:text-orange-400"
               >
                 {link.label}
-              </a>
+              </Link>
             </li>
           ))}
         </ul>
@@ -63,13 +63,13 @@ export function Navbar({ name, links }: { name: string; links: NavLink[] }) {
       >
         {links.map((link) => (
           <li key={link.href}>
-            <a
+            <Link
               href={link.href}
               onClick={() => setOpen(false)}
               className="flex min-h-11 items-center text-base text-neutral-200 hover:text-orange-400"
             >
               {link.label}
-            </a>
+            </Link>
           </li>
         ))}
       </ul>

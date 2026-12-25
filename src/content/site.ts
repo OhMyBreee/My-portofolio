@@ -1,0 +1,78 @@
+export type Education = {
+  school: string;
+  detail?: string;
+  period: string;
+};
+
+export type SkillGroup = {
+  name: string;
+  items: string[];
+};
+
+export const site = {
+  name: "Bryan Santosa",
+  role: "Machine Learning and Software Engineer",
+  url: "https://my-portofolio-kcp8.vercel.app",
+  headline:
+    "I build machine learning systems and the interfaces people use them through.",
+  intro:
+    "Computer Science student at BINUS University working on language and computer vision projects, with a background in design.",
+  location: "Jakarta and Tangerang Selatan, Indonesia",
+  graduation: "June 2027",
+  photo: {
+    src: "/images/profile.png",
+    alt: "Bryan laughing with one hand over his eyes, wearing a cream and orange varsity jacket over a black T-shirt.",
+  },
+  cv: "/CV Bryan Santosa_NEW.pdf",
+  links: {
+    email: "bryan98market@gmail.com",
+    github: "https://github.com/OhMyBreee",
+    linkedin: "https://www.linkedin.com/in/bryansantosa/",
+    leetcode: "https://leetcode.com/u/BukanBryan/",
+    instagram: "https://instagram.com/breee.avi",
+    design: "https://bukanbryan.my.canva.site/",
+  },
+  about: [
+    "I study Computer Science at BINUS University, specialising in intelligent systems, with a GPA of 3.86 out of 4.00. I expect to graduate in June 2027.",
+    "I also have a long background in design: visual communication, branding and UI/UX prototyping.",
+  ],
+  education: [
+    {
+      school: "BINUS University",
+      detail: "Computer Science, intelligent systems. Expected graduation June 2027.",
+      period: "2023 to present",
+    },
+    { school: "SMAK 5 PENABUR Jakarta", period: "2020 to 2023" },
+  ] satisfies Education[],
+  outsideWork:
+    "Outside work: badminton, chasing better headphones, collecting memes and negotiating with cats.",
+  skills: [
+    { name: "Machine learning", items: ["Python", "PyTorch", "TensorFlow"] },
+    {
+      name: "Web",
+      items: [
+        "TypeScript",
+        "JavaScript",
+        "React",
+        "Next.js",
+        "Tailwind CSS",
+        "Flask",
+        "Laravel",
+        "PHP",
+      ],
+    },
+    { name: "Data", items: ["MySQL", "Supabase"] },
+    { name: "Other languages", items: ["C", "C++", "Java"] },
+    {
+      name: "Design and hardware",
+      items: ["Figma", "Photoshop", "Premiere Pro", "Arduino"],
+    },
+  ] satisfies SkillGroup[],
+};
+
+export const navLinks = [
+  { href: "/#projects", label: "Projects" },
+  { href: "/#experience", label: "Experience" },
+  { href: "/#about", label: "About" },
+  { href: "/#contact", label: "Contact" },
+];

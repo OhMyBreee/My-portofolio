@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { Navbar } from "@/components/Navbar";
+import { navLinks, site } from "@/content/site";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -45,9 +47,19 @@ export default function RootLayout({
   return (
     <html lang="en" className="scroll-pt-20">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} bg-neutral-950 text-base text-neutral-200 antialiased`}
       >
-        {children}
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-orange-500 focus:px-4 focus:py-2 focus:text-neutral-950"
+        >
+          Skip to content
+        </a>
+        <Navbar name={site.name} links={navLinks} />
+        <main id="main">{children}</main>
+        <footer className="border-t border-white/10 py-8 text-center text-sm text-neutral-400">
+          © {new Date().getFullYear()} {site.name}
+        </footer>
       </body>
     </html>
   );
