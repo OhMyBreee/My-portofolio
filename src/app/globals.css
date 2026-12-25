@@ -89,6 +89,23 @@
   .hero-copy {
     animation: hero-rise 700ms 300ms ease-out both;
   }
+  .hero-glow {
+    animation: glow-pulse 6s ease-in-out infinite;
+  }
+  .scroll-dot {
+    animation: scroll-dot 1.8s ease-in-out infinite;
+  }
+  .live-dot {
+    animation: glow-pulse 1.6s ease-in-out infinite;
+  }
+  .play-ring::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 9999px;
+    border: 2px solid #fb923c;
+    animation: ping-ring 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+  }
 }
 
 @keyframes hero-reveal {
@@ -102,6 +119,41 @@
   }
 }
 
+@keyframes ping-ring {
+  from {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+
+@keyframes glow-pulse {
+  0%,
+  100% {
+    opacity: 0.75;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes scroll-dot {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  80% {
+    transform: translateY(14px);
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
 @keyframes hero-rise {
   from {
     opacity: 0;
@@ -110,6 +162,151 @@
   to {
     opacity: 1;
     transform: none;
+  }
+}
+
+
+/* ---------- Animated components ---------- */
+
+/* Spotlight card (Aceternity / React Bits): glow + lit border under the pointer */
+.spotlight-card {
+  --sx: 50%;
+  --sy: -200px;
+  isolation: isolate;
+  transition: border-color 200ms ease, transform 200ms ease;
+}
+.spotlight-card::before,
+.spotlight-card::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 300ms ease;
+}
+.spotlight-card::before {
+  z-index: -1;
+  background: radial-gradient(360px circle at var(--sx) var(--sy), rgb(249 115 22 / 0.14), transparent 60%);
+}
+.spotlight-card::after {
+  padding: 1px;
+  background: radial-gradient(240px circle at var(--sx) var(--sy), rgb(251 146 60 / 0.9), transparent 60%);
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+.spotlight-card:hover::before,
+.spotlight-card:hover::after,
+.spotlight-card:focus-within::before,
+.spotlight-card:focus-within::after {
+  opacity: 1;
+}
+
+/* Border beam (Magic UI): a light that runs around the border */
+@property --beam-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+.border-beam {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  pointer-events: none;
+  background: conic-gradient(from var(--beam-angle), transparent 0deg 300deg, #fdba74 330deg, #f97316 350deg, transparent 360deg);
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+
+/* Shiny text (React Bits): a sheen that sweeps across text */
+.shiny-text {
+  background: linear-gradient(110deg, #fb923c 40%, #fff7ed 50%, #fb923c 60%);
+  background-size: 250% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+/* Shine button (Magic UI shimmer button) */
+.shine-button {
+  position: relative;
+  overflow: hidden;
+}
+.shine-button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-120%) skewX(-20deg);
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.45), transparent);
+  pointer-events: none;
+}
+
+/* Pipeline connector with a travelling dot */
+.flow-line {
+  position: relative;
+  width: 2px;
+  height: 18px;
+  background: rgb(255 255 255 / 0.12);
+  overflow: hidden;
+}
+.flow-line::after {
+  content: "";
+  position: absolute;
+  left: -1px;
+  width: 4px;
+  height: 8px;
+  border-radius: 2px;
+  background: #fb923c;
+  box-shadow: 0 0 8px #f97316;
+  top: -8px;
+}
+
+/* Section heading underline that draws in */
+.heading-bar {
+  transform-origin: left;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .border-beam {
+    animation: beam-spin 6s linear infinite;
+  }
+  .shiny-text {
+    animation: shine 3.5s linear infinite;
+  }
+  .shine-button::after {
+    animation: shine-sweep 3.2s ease-in-out infinite;
+  }
+  .flow-line::after {
+    animation: flow 1.6s ease-in infinite;
+  }
+}
+
+@keyframes beam-spin {
+  to {
+    --beam-angle: 360deg;
+  }
+}
+@keyframes shine {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -150% 0;
+  }
+}
+@keyframes shine-sweep {
+  0%,
+  60% {
+    transform: translateX(-120%) skewX(-20deg);
+  }
+  100% {
+    transform: translateX(220%) skewX(-20deg);
+  }
+}
+@keyframes flow {
+  to {
+    top: 100%;
   }
 }
 

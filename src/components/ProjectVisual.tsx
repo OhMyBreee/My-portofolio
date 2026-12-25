@@ -1,6 +1,7 @@
 import Image from "next/image";
 import type { ProjectVisual as Visual } from "@/content/projects";
 import { cn } from "@/lib/utils";
+import { AnimatedPipeline } from "@/components/motion/AnimatedPipeline";
 
 export function ProjectVisual({
   visual,
@@ -26,7 +27,7 @@ export function ProjectVisual({
           width={visual.width}
           height={visual.height}
           sizes={sizes}
-          className="h-1/2 w-auto object-contain"
+          className="h-1/2 w-auto object-contain transition-transform duration-500 group-hover:scale-110"
         />
       </div>
     );
@@ -37,24 +38,11 @@ export function ProjectVisual({
       role="img"
       aria-label={visual.label}
       className={cn(
-        "flex aspect-[4/3] items-center justify-center rounded-lg border border-white/10 bg-neutral-900 p-6",
+        "relative flex aspect-[4/3] items-center justify-center overflow-hidden rounded-lg border border-white/10 bg-[radial-gradient(circle_at_30%_20%,rgb(249_115_22/0.14),transparent_60%)] bg-neutral-900 p-6",
         className
       )}
     >
-      <ol className="flex w-full max-w-xs flex-col items-stretch gap-2" aria-hidden="true">
-        {visual.steps.map((step, index) => (
-          <li key={step} className="flex flex-col items-center gap-2">
-            <span className="w-full rounded-lg border border-white/15 bg-neutral-950 px-3 py-2 text-center text-neutral-200">
-              {step}
-            </span>
-            {index < visual.steps.length - 1 && (
-              <span className="text-orange-400" aria-hidden="true">
-                ↓
-              </span>
-            )}
-          </li>
-        ))}
-      </ol>
+      <AnimatedPipeline steps={visual.steps} />
     </div>
   );
 }

@@ -1,4 +1,7 @@
 import Link from "next/link";
+import { BlurFade } from "@/components/motion/BlurFade";
+import { HeadingBar } from "@/components/motion/HeadingBar";
+import { TextEffect } from "@/components/motion/TextEffect";
 import { cn } from "@/lib/utils";
 
 /** One container width for the whole site. */
@@ -19,12 +22,15 @@ export function Container({
 export function Section({
   id,
   title,
+  kicker,
   intro,
   className,
   children,
 }: {
   id: string;
   title: string;
+  /** Small label above the heading, e.g. "01 — Work". */
+  kicker?: string;
   intro?: string;
   className?: string;
   children: React.ReactNode;
@@ -34,14 +40,28 @@ export function Section({
     <section
       id={id}
       aria-labelledby={headingId}
-      className={cn("border-t border-white/10 py-16 sm:py-24", className)}
+      className={cn("relative border-t border-white/10 py-20 sm:py-28", className)}
     >
       <Container>
-        <h2 id={headingId} className="text-3xl font-semibold text-white sm:text-4xl">
-          {title}
-        </h2>
-        {intro && <p className="mt-3 max-w-2xl text-neutral-300">{intro}</p>}
-        <div className="mt-10">{children}</div>
+        {kicker && (
+          <BlurFade>
+            <p className="font-mono text-base uppercase tracking-[0.2em] text-orange-400">{kicker}</p>
+          </BlurFade>
+        )}
+        <TextEffect
+          as="h2"
+          id={headingId}
+          inView
+          text={title}
+          className="mt-2 text-4xl font-semibold tracking-tight text-white sm:text-5xl"
+        />
+        <HeadingBar />
+        {intro && (
+          <BlurFade delay={0.15}>
+            <p className="mt-5 max-w-2xl text-lg text-neutral-300">{intro}</p>
+          </BlurFade>
+        )}
+        <div className="mt-12">{children}</div>
       </Container>
     </section>
   );
@@ -51,7 +71,7 @@ const buttonBase =
   "inline-flex min-h-11 items-center justify-center rounded-lg px-5 py-2.5 font-medium transition-colors";
 
 export const buttonStyles = {
-  primary: cn(buttonBase, "bg-orange-500 text-neutral-950 hover:bg-orange-400"),
+  primary: cn(buttonBase, "shine-button bg-orange-500 text-neutral-950 shadow-[0_0_24px_rgb(249_115_22/0.35)] hover:bg-orange-400"),
   secondary: cn(buttonBase, "border border-white/20 text-white hover:border-orange-400 hover:text-orange-300"),
 };
 
@@ -90,7 +110,7 @@ export function Tags({ items, label = "Tools" }: { items: string[]; label?: stri
       {items.map((item) => (
         <li
           key={item}
-          className="rounded-lg border border-white/10 px-2.5 py-1 text-neutral-300"
+          className="rounded-lg border border-white/10 bg-white/[0.03] px-2.5 py-1 text-neutral-300 transition-colors hover:border-orange-400/60 hover:text-orange-200"
         >
           {item}
         </li>

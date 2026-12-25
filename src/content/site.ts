@@ -48,14 +48,23 @@ export const site = {
     {
       src: "/images/badminton.jpeg",
       alt: "About seventeen friends posing together on a green indoor badminton court, some holding rackets.",
+      caption: "Badminton nights",
       width: 4080,
       height: 2296,
     },
     {
       src: "/images/cat.jpeg",
       alt: "A young ginger cat sitting against a textured wall in the sun, head tilted.",
+      caption: "Negotiations ongoing",
       width: 1200,
       height: 1600,
+    },
+    {
+      src: "/images/canele.jpeg",
+      alt: "A tray of dark caramelised canelés on a bakery shelf, with a handwritten Classic Canelé label.",
+      caption: "Canelés, Kaori's favourite in Your Lie in April",
+      width: 3120,
+      height: 4160,
     },
   ],
   outsideWork:

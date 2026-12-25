@@ -2,6 +2,10 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/Navbar";
+import { ClickSpark } from "@/components/motion/ClickSpark";
+import { MotionProvider } from "@/components/motion/MotionProvider";
+import { ScrollProgress } from "@/components/motion/ScrollProgress";
+import { SpotlightTracker } from "@/components/motion/SpotlightTracker";
 import { navLinks, site } from "@/content/site";
 
 const geistSans = Geist({
@@ -45,7 +49,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="scroll-pt-20">
+    <html lang="en" className="scroll-pt-16">
       <body
         className={`${geistSans.variable} ${geistMono.variable} bg-neutral-950 text-base text-neutral-200 antialiased`}
       >
@@ -55,8 +59,13 @@ export default function RootLayout({
         >
           Skip to content
         </a>
-        <Navbar name={site.name} links={navLinks} />
-        <main id="main">{children}</main>
+        <MotionProvider>
+          <ScrollProgress />
+          <ClickSpark />
+          <SpotlightTracker />
+          <Navbar name={site.name} links={navLinks} />
+          <main id="main">{children}</main>
+        </MotionProvider>
         <footer className="border-t border-white/10 py-8 text-center text-neutral-400">
           © {new Date().getFullYear()} {site.name}
         </footer>

@@ -1,43 +1,61 @@
-import Image from "next/image";
-import { Section, TextLink } from "@/components/ui/primitives";
+import { ArrowUpRight, GraduationCap } from "lucide-react";
+import { BlurFade } from "@/components/motion/BlurFade";
+import { PhotoStack } from "@/components/motion/PhotoStack";
+import { Section } from "@/components/ui/primitives";
 import { site } from "@/content/site";
 
 export function About() {
   return (
-    <Section id="about" title="About">
-      <div className="grid gap-10 md:grid-cols-2">
-        <div className="space-y-4 text-neutral-200">
-          {site.about.map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
+    <Section id="about" kicker="06 — About" title="About">
+      <div className="grid gap-12 lg:grid-cols-[1.2fr_1fr]">
+        <div className="space-y-5 text-lg text-neutral-200">
+          {site.about.map((paragraph, i) => (
+            <BlurFade key={paragraph} delay={i * 0.08}>
+              <p>{paragraph}</p>
+            </BlurFade>
           ))}
-          <TextLink href={site.links.design}>See my design portfolio</TextLink>
-          <p className="text-neutral-300">{site.outsideWork}</p>
-          <div className="grid grid-cols-[2fr_1fr] gap-3 pt-2">
-            {site.outsidePhotos.map((photo) => (
-              <Image
-                key={photo.src}
-                src={photo.src}
-                alt={photo.alt}
-                width={photo.width}
-                height={photo.height}
-                sizes="(min-width: 768px) 320px, 66vw"
-                className="h-40 w-full rounded-lg object-cover sm:h-48"
+          <BlurFade delay={0.15}>
+            <a
+              href={site.links.design}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex min-h-11 items-center gap-2 rounded-lg border border-orange-400/40 px-4 font-medium text-orange-300 transition-colors hover:bg-orange-500/10"
+            >
+              See my design portfolio
+              <ArrowUpRight
+                aria-hidden="true"
+                className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
               />
-            ))}
+              <span className="sr-only">(opens in a new tab)</span>
+            </a>
+          </BlurFade>
+          <BlurFade delay={0.2}>
+            <p className="text-neutral-300">{site.outsideWork}</p>
+          </BlurFade>
+          <PhotoStack photos={site.outsidePhotos} />
+        </div>
+
+        <BlurFade delay={0.1}>
+          <div className="spotlight-card relative rounded-lg border border-white/10 bg-neutral-900/50 p-6">
+            <h3 className="flex items-center gap-2 font-semibold text-white">
+              <GraduationCap aria-hidden="true" className="h-5 w-5 text-orange-400" />
+              Education
+            </h3>
+            <ul className="mt-5 flex flex-col gap-6 border-l border-white/10 pl-5">
+              {site.education.map((entry) => (
+                <li key={entry.school} className="relative">
+                  <span
+                    aria-hidden="true"
+                    className="absolute -left-[1.6rem] top-2 h-2.5 w-2.5 rounded-full border-2 border-orange-400 bg-neutral-950"
+                  />
+                  <p className="font-mono text-base text-orange-400">{entry.period}</p>
+                  <p className="mt-1 text-white">{entry.school}</p>
+                  {entry.detail && <p className="text-neutral-300">{entry.detail}</p>}
+                </li>
+              ))}
+            </ul>
           </div>
-        </div>
-        <div>
-          <h3 className="font-semibold text-white">Education</h3>
-          <ul className="mt-4 flex flex-col gap-4">
-            {site.education.map((entry) => (
-              <li key={entry.school}>
-                <p className="text-white">{entry.school}</p>
-                {entry.detail && <p className="text-neutral-300">{entry.detail}</p>}
-                <p className="text-neutral-400">{entry.period}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
+        </BlurFade>
       </div>
     </Section>
   );

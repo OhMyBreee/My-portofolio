@@ -2,6 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ProjectVisual } from "@/components/ProjectVisual";
+import { BlurFade } from "@/components/motion/BlurFade";
+import { NumberTicker } from "@/components/motion/NumberTicker";
+import { TextEffect } from "@/components/motion/TextEffect";
+import { TiltCard } from "@/components/motion/TiltCard";
 import { Container, Tags, TextLink } from "@/components/ui/primitives";
 import { featuredProjects } from "@/content/projects";
 
@@ -31,10 +35,13 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 
 function Block({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="mt-10">
-      <h2 className="text-2xl font-semibold text-white">{title}</h2>
+    <BlurFade as="section" className="mt-12">
+      <h2 className="flex items-center gap-3 text-2xl font-semibold text-white">
+        <span aria-hidden="true" className="h-px w-6 bg-orange-500" />
+        {title}
+      </h2>
       <div className="mt-3 space-y-3 text-neutral-200">{children}</div>
-    </section>
+    </BlurFade>
   );
 }
 
@@ -64,19 +71,34 @@ export default async function ProjectPage({ params }: { params: Params }) {
         >
           ← All projects
         </Link>
-        <h1 className="mt-4 text-4xl font-semibold leading-tight text-white sm:text-5xl">
-          {project.title}
-        </h1>
-        <p className="mt-4 text-lg text-neutral-200">{project.summary}</p>
-        <div className="mt-6">
-          <Tags items={project.tools} />
-        </div>
-
-        <ProjectVisual
-          visual={project.visual}
-          className="mt-10"
-          sizes="(min-width: 768px) 720px, 100vw"
+        <TextEffect
+          as="h1"
+          text={project.title}
+          className="mt-4 text-4xl font-semibold leading-tight text-white sm:text-5xl"
         />
+        <BlurFade delay={0.2}>
+          <p className="mt-4 text-lg text-neutral-200">{project.summary}</p>
+          {project.stat && (
+            <p className="mt-6 flex items-baseline gap-3">
+              <NumberTicker
+                value={project.stat.value}
+                suffix={project.stat.suffix}
+                className="bg-gradient-to-b from-orange-300 to-orange-600 bg-clip-text text-5xl font-bold text-transparent"
+              />
+              <span className="text-neutral-300">{project.stat.label}</span>
+            </p>
+          )}
+          <div className="mt-6">
+            <Tags items={project.tools} />
+          </div>
+        </BlurFade>
+
+        <BlurFade delay={0.3} className="mt-10">
+          <TiltCard className="group rounded-lg" max={5}>
+            <ProjectVisual visual={project.visual} sizes="(min-width: 768px) 720px, 100vw" />
+            <span aria-hidden="true" className="border-beam" />
+          </TiltCard>
+        </BlurFade>
 
         {project.problem && (
           <Block title="Problem">
@@ -148,9 +170,10 @@ export default async function ProjectPage({ params }: { params: Params }) {
           </Link>
           <Link
             href={`/projects/${next.slug}`}
-            className="inline-flex min-h-11 items-center font-medium text-orange-400 hover:underline underline-offset-4"
+            className="group inline-flex min-h-11 items-center gap-2 font-medium text-orange-400"
           >
-            Next: {next.title} →
+            <span>Next: {next.title}</span>
+            <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1">→</span>
           </Link>
         </nav>
       </Container>

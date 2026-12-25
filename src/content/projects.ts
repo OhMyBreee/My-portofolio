@@ -14,6 +14,8 @@ export type FeaturedProject = {
   title: string;
   summary: string;
   proof?: string;
+  /** A verified headline number, animated as a counter. */
+  stat?: { value: number; suffix?: string; label: string };
   tools: string[];
   visual: ProjectVisual;
   /** Case study sections. Leave a field out if there is no verified content. */
@@ -40,6 +42,7 @@ export const featuredProjects: FeaturedProject[] = [
     summary:
       "We compared four models for spotting disguised online gambling promotions in Indonesian YouTube Shorts comments.",
     proof: "IndoBERT reached a 94% F1-score. The paper was accepted at ICoABCD 2025.",
+    stat: { value: 94, suffix: "%", label: "F1-score with IndoBERT" },
     tools: ["Mistral-7B", "IndoBERT", "RoBERTa", "Naive Bayes", "Random Forest", "YouTube Data API"],
     visual: {
       kind: "pipeline",
