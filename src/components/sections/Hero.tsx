@@ -64,16 +64,16 @@ export function Hero() {
 
       <Container className="relative z-20 pb-16 pt-8 lg:absolute lg:inset-x-0 lg:bottom-0 lg:pb-20">
         <div className="mx-auto max-w-md text-center lg:mx-0 lg:text-left">
-          <p className="hero-copy font-mono text-base uppercase tracking-[0.2em]">
+          {/* <p className="hero-copy font-mono text-base uppercase tracking-[0.2em]">
             <span className="shiny-text">{site.role}</span>
-          </p>
+          </p> */}
           <TextEffect
             as="h1"
             id="hero-heading"
             text={site.headline}
             delay={0.35}
             stagger={0.05}
-            className="mt-3 text-3xl font-semibold leading-tight text-white sm:text-4xl"
+            className="mt-3 text-3xl font-semibold leading-tight shiny-text sm:text-4xl"
           />
           <p className="hero-copy mt-4 text-lg text-neutral-200">{site.intro}</p>
           <div className="hero-copy mt-8 flex flex-wrap justify-center gap-3 lg:justify-start">

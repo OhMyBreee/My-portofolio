@@ -3,6 +3,7 @@
 @theme inline {
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-archivo);
 }
 
 :root {
@@ -325,4 +326,9 @@
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* Archivo sets its word gaps for body text; tight display titles need a little more. */
+.font-display {
+  word-spacing: 0.1em;
 }

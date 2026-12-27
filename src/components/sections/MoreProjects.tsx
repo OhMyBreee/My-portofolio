@@ -10,7 +10,7 @@ export function MoreProjects() {
         {moreProjects.map((project, i) => (
           <BlurFade as="li" key={project.title} delay={(i % 2) * 0.08}>
             <article className="spotlight-card group relative flex h-full flex-col rounded-lg border border-white/10 bg-neutral-900/50 p-6 transition-transform duration-300 hover:-translate-y-1">
-              <h3 className="text-xl font-semibold text-white">{project.title}</h3>
+              <h3 className="font-display text-xl font-bold text-white font-stretch-[110%]">{project.title}</h3>
               <p className="mt-2 flex-1 text-neutral-300">{project.summary}</p>
               <div className="mt-4">
                 <Tags items={project.tools} />

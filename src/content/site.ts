@@ -11,10 +11,10 @@ export type SkillGroup = {
 
 export const site = {
   name: "Bryan Santosa",
-  role: "Machine Learning and Software Engineer",
+  // role: "Machine Learning and Software Engineer",
   url: "https://my-portofolio-kcp8.vercel.app",
   headline:
-    "I build machine learning systems and the interfaces people use them through.",
+    "Machine Learning and Software Engineer",
   intro:
     "Computer Science student at BINUS University working on language and computer vision projects, with a background in design.",
   location: "Jakarta and Tangerang Selatan, Indonesia",
@@ -68,7 +68,7 @@ export const site = {
   ] satisfies SkillGroup[],
 };
 
-/** `prefetch: false` keeps the fonts and styles of /hobbies from loading on every other page. */
+/** `prefetch: false` keeps the styles of /hobbies from loading, unused, on every other page. */
 export const navLinks = [
   { href: "/#projects", label: "Projects" },
   { href: "/#experience", label: "Experience" },

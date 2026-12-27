@@ -3,11 +3,14 @@ export type ProjectLink = { label: string; href: string };
 /**
  * How a featured project is pictured.
  * - "image": a picture from public/
- * - "pipeline": a simple step diagram drawn in HTML, for projects without a good picture
+ * - "pipeline": a step diagram drawn in HTML, for projects without a good picture.
+ *   The case study page lets visitors open each step to read its `detail`.
  */
 export type ProjectVisual =
   | { kind: "image"; src: string; alt: string; width: number; height: number; light?: boolean }
-  | { kind: "pipeline"; steps: string[]; label: string };
+  | { kind: "pipeline"; steps: PipelineStep[]; label: string };
+
+export type PipelineStep = { label: string; detail: string };
 
 export type FeaturedProject = {
   slug: string;
@@ -48,10 +51,23 @@ export const featuredProjects: FeaturedProject[] = [
       kind: "pipeline",
       label: "Pipeline: collect comments, normalise text, label with Mistral-7B and human checks, compare four models.",
       steps: [
-        "Collect comments",
-        "Normalise text",
-        "Label: Mistral-7B + human check",
-        "Compare 4 models",
+        {
+          label: "Collect comments",
+          detail:
+            "We collected comments from 56 unique trending Shorts over seven days, from 28 February to 6 March 2025, with the YouTube Data API.",
+        },
+        {
+          label: "Normalise text",
+          detail: "We normalised the text to undo the symbol and character tricks promoters use.",
+        },
+        {
+          label: "Label: Mistral-7B + human check",
+          detail: "Mistral-7B produced first-pass labels, which we then checked by hand.",
+        },
+        {
+          label: "Compare 4 models",
+          detail: "We compared Bernoulli Naive Bayes, Random Forest, IndoBERT and RoBERTa.",
+        },
       ],
     },
     problem:
@@ -62,12 +78,6 @@ export const featuredProjects: FeaturedProject[] = [
       "Implemented the first-pass labelling with Mistral-7B.",
       "Worked on model training.",
       "Contributed to the literature review and methodology.",
-    ],
-    approach: [
-      "We collected comments from 56 unique trending Shorts over seven days, from 28 February to 6 March 2025, with the YouTube Data API.",
-      "We normalised the text to undo the symbol and character tricks.",
-      "Mistral-7B produced first-pass labels, which we then checked by hand.",
-      "We compared Bernoulli Naive Bayes, Random Forest, IndoBERT and RoBERTa.",
     ],
     result:
       "IndoBERT performed best, with a 94% F1-score. The paper was accepted at ICoABCD 2025.",
@@ -94,7 +104,13 @@ export const featuredProjects: FeaturedProject[] = [
     visual: {
       kind: "pipeline",
       label: "Pipeline: image, YOLO plate detection, YOLO character detection, FastAPI, Next.js dashboard.",
-      steps: ["Image", "YOLO: find plate", "YOLO: read characters", "FastAPI", "Dashboard"],
+      steps: [
+        { label: "Image", detail: "The system starts from an image with an Indonesian licence plate in it." },
+        { label: "YOLO: find plate", detail: "The first YOLO model detects where the plate is." },
+        { label: "YOLO: read characters", detail: "A second YOLO model detects the characters on the plate." },
+        { label: "FastAPI", detail: "FastAPI serves both models." },
+        { label: "Dashboard", detail: "A Next.js dashboard runs inference." },
+      ],
     },
     role: [
       "Lead developer and project manager.",
@@ -103,8 +119,6 @@ export const featuredProjects: FeaturedProject[] = [
       "Integrated the embedded system.",
     ],
     approach: [
-      "One YOLO model detects the plate and a second detects the characters on it.",
-      "FastAPI serves both models, and a Next.js dashboard runs inference.",
       "A separate embedded version runs on an ESP32-CAM.",
     ],
     credits: [

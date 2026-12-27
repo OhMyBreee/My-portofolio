@@ -40,7 +40,7 @@ export function CourtTransition() {
           <linearGradient id="speed-ink" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="100">
             <stop offset="0" stopColor="#000" stopOpacity="0" />
             <stop offset="0.15" stopColor="#000" />
-            <stop offset="0.4" stopColor="#0b2f1f" />
+            <stop offset="0.45" stopColor="#000" />
             <stop offset="0.7" stopColor="#fff" />
           </linearGradient>
         </defs>

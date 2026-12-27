@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { PipelineExplorer } from "@/components/PipelineExplorer";
 import { ProjectVisual } from "@/components/ProjectVisual";
 import { BlurFade } from "@/components/motion/BlurFade";
 import { NumberTicker } from "@/components/motion/NumberTicker";
@@ -31,12 +32,9 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 
 function Block({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <BlurFade as="section" className="mt-12">
-      <h2 className="flex items-center gap-3 text-2xl font-semibold text-white">
-        <span aria-hidden="true" className="h-px w-6 bg-orange-500" />
-        {title}
-      </h2>
-      <div className="mt-3 space-y-3 text-neutral-200">{children}</div>
+    <BlurFade as="section" className="grid gap-4 border-t border-white/10 py-10 md:grid-cols-[14rem_1fr] md:gap-10 md:py-14">
+      <h2 className="font-display text-2xl font-bold leading-tight tracking-tight text-white font-stretch-[115%]">{title}</h2>
+      <div className="min-w-0 space-y-6 text-lg leading-relaxed text-neutral-200 [&>:is(p,ul)]:max-w-[62ch]">{children}</div>
     </BlurFade>
   );
 }
@@ -60,7 +58,7 @@ export default async function ProjectPage({ params }: { params: Params }) {
 
   return (
     <article className="pb-16 pt-28 sm:pb-24">
-      <Container className="max-w-3xl">
+      <Container>
         <Link
           href="/#projects"
           className="inline-flex min-h-11 items-center text-neutral-300 hover:text-orange-300"
@@ -70,18 +68,18 @@ export default async function ProjectPage({ params }: { params: Params }) {
         <TextEffect
           as="h1"
           text={project.title}
-          className="mt-4 text-4xl font-semibold leading-tight text-white sm:text-5xl"
+          className="mt-6 max-w-[16ch] text-balance font-display text-[clamp(2.5rem,8vw,5.5rem)] font-extrabold leading-[0.95] tracking-[-0.035em] text-white font-stretch-[112%]"
         />
         <BlurFade delay={0.2}>
-          <p className="mt-4 text-lg text-neutral-200">{project.summary}</p>
+          <p className="mt-8 max-w-[48ch] text-xl leading-relaxed text-neutral-100 sm:text-2xl sm:leading-relaxed">{project.summary}</p>
           {project.stat && (
             <p className="mt-6 flex items-baseline gap-3">
               <NumberTicker
                 value={project.stat.value}
                 suffix={project.stat.suffix}
-                className="bg-gradient-to-b from-orange-300 to-orange-600 bg-clip-text text-5xl font-bold text-transparent"
+                className="bg-gradient-to-b from-orange-300 to-orange-600 bg-clip-text font-display text-7xl font-extrabold leading-none tracking-tight text-transparent font-stretch-[112%]"
               />
-              <span className="text-neutral-300">{project.stat.label}</span>
+              <span className="text-lg text-neutral-200">{project.stat.label}</span>
             </p>
           )}
           <div className="mt-6">
@@ -89,13 +87,16 @@ export default async function ProjectPage({ params }: { params: Params }) {
           </div>
         </BlurFade>
 
-        <BlurFade delay={0.3} className="mt-10">
-          <TiltCard className="group rounded-lg" max={5}>
-            <ProjectVisual visual={project.visual} sizes="(min-width: 768px) 720px, 100vw" />
-            <span aria-hidden="true" className="border-beam" />
-          </TiltCard>
-        </BlurFade>
+        {project.visual.kind === "image" && (
+          <BlurFade delay={0.3} className="mt-12 max-w-3xl">
+            <TiltCard className="group rounded-lg" max={5}>
+              <ProjectVisual visual={project.visual} sizes="(min-width: 768px) 768px, 100vw" />
+              <span aria-hidden="true" className="border-beam" />
+            </TiltCard>
+          </BlurFade>
+        )}
 
+        <div className="mt-16">
         {project.problem && (
           <Block title="Problem">
             <p>{project.problem}</p>
@@ -106,9 +107,12 @@ export default async function ProjectPage({ params }: { params: Params }) {
             <List items={project.role} />
           </Block>
         )}
-        {project.approach && (
+        {(project.visual.kind === "pipeline" || project.approach) && (
           <Block title="Approach">
-            <List items={project.approach} />
+            {project.visual.kind === "pipeline" && (
+              <PipelineExplorer steps={project.visual.steps} label="Steps in the pipeline" />
+            )}
+            {project.approach && <List items={project.approach} />}
           </Block>
         )}
         {project.result && (
@@ -154,22 +158,18 @@ export default async function ProjectPage({ params }: { params: Params }) {
           </ul>
         </Block>
 
-        <nav
-          aria-label="Project navigation"
-          className="mt-16 flex flex-col gap-2 border-t border-white/10 pt-6 sm:flex-row sm:justify-between"
-        >
-          <Link
-            href="/#projects"
-            className="inline-flex min-h-11 items-center text-neutral-300 hover:text-orange-300"
-          >
-            ← Back to projects
+        </div>
+
+        <nav aria-label="Project navigation" className="border-t border-white/10 pt-10">
+          <Link href={`/projects/${next.slug}`} className="group block">
+            <span className="text-lg text-neutral-300">Next project</span>
+            <span className="mt-2 flex items-baseline justify-between gap-6 font-display text-3xl font-extrabold leading-tight tracking-tight text-white transition-[color,font-stretch] duration-300 font-stretch-[100%] group-hover:text-orange-400 group-hover:font-stretch-[118%] group-focus-visible:font-stretch-[118%] sm:text-5xl">
+              {next.title}
+              <span aria-hidden="true" className="text-orange-400 transition-transform duration-300 group-hover:translate-x-2">→</span>
+            </span>
           </Link>
-          <Link
-            href={`/projects/${next.slug}`}
-            className="group inline-flex min-h-11 items-center gap-2 font-medium text-orange-400"
-          >
-            <span>Next: {next.title}</span>
-            <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1">→</span>
+          <Link href="/#projects" className="mt-10 inline-flex min-h-11 items-center text-neutral-300 hover:text-orange-300">
+            ← Back to projects
           </Link>
         </nav>
       </Container>

@@ -4,10 +4,10 @@ Read [hobbies.md](hobbies.md) first. Component: `src/components/hobbies/Anime.ts
 
 ## Look: manga print
 
-- White page, black ink, thick panel borders and narrow gutters, halftone shading, one vermilion accent. Display type: Dela Gothic One, which also covers Japanese.
-- Series grid: one double-size panel and four normal ones. Films: three panels in a row.
-- Each panel is a cover with a white narration box for the title and, if Bryan gave one, the reason. The Japanese title runs vertically.
-- The first entry in each list gets the large panel. Series need five entries and films three to fill the grid.
+- Cream page, black ink, thick panel borders, halftone dots, orange labels.
+- `InkPanel` prints each cover in black ink. Colour returns around the pointer, on keyboard focus, or on touch screens when the panel reaches the middle of the screen.
+- Each panel has a cream narration box for the title and, if Bryan gave one, the reason. The Japanese title runs vertically.
+- The first series gets the large panel. Series need five entries and films three to fill the grid.
 
 ## Bryan's list
 

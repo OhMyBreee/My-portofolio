@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Archivo, Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/Navbar";
 import { ClickSpark } from "@/components/motion/ClickSpark";
@@ -18,6 +18,13 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+/** Display face. Its width axis gives each part of the site its own voice; see docs/hobbies.md. */
+const archivo = Archivo({
+  variable: "--font-archivo",
+  subsets: ["latin"],
+  axes: ["wdth"],
+});
+
 const title = "Bryan Santosa | Machine Learning and Software Engineer";
 const description =
   "I build machine learning systems and the interfaces people use them through. Computer Science student at BINUS University.";
@@ -29,6 +36,8 @@ export const metadata: Metadata = {
     template: "%s | Bryan Santosa",
   },
   description,
+  // The site is already dark. This stops the Dark Reader extension from rewriting it before React loads.
+  other: { "darkreader-lock": "true" },
   openGraph: {
     type: "website",
     url: "/",
@@ -49,8 +58,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} scroll-pt-16`}>
+    // Browser extensions add attributes to <html> and <body> before React loads; those are not our mismatches.
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${geistSans.variable} ${geistMono.variable} ${archivo.variable} scroll-pt-16`}
+    >
       <body
+        suppressHydrationWarning
         className="bg-neutral-950 text-base text-neutral-200 antialiased"
       >
         <a

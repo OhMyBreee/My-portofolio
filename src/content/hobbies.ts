@@ -3,6 +3,8 @@
  * `jp` holds the original Japanese title.
  */
 export type Song = { title: string; artist: string; cover: string; href: string };
+export type Gear = { name: string; image?: string };
+export type GearGroup = { label: string; items: Gear[] };
 export type Show = { title: string; jp: string; note?: string; cover: string; href: string };
 export type Photo = { caption: string; src: string; alt: string; width: number; height: number };
 
@@ -26,68 +28,80 @@ export const hobbies = {
         title: "IRIS OUT",
         artist: "Kenshi Yonezu",
         cover: "/images/covers/iris-out.webp",
-        href: "https://music.apple.com/us/album/iris-out/1837658528?i=1837658529",
+        href: "https://music.youtube.com/watch?v=LmZD-TU96q4",
       },
       {
         title: "Usseewa",
         artist: "Ado",
         cover: "/images/covers/usseewa.webp",
-        href: "https://music.apple.com/us/album/usseewa/1535123741?i=1535123742",
+        href: "https://music.youtube.com/watch?v=Qp3b-RXtz4w",
       },
       {
         title: "Ano Yume o Nazotte",
         artist: "YOASOBI",
         cover: "/images/covers/ano-yume.webp",
-        href: "https://music.apple.com/us/album/ano-yume-wo-nazotte/1494399110?i=1494399118",
+        href: "https://music.youtube.com/watch?v=sAuEeM_6zpk",
       },
       {
         title: "17-sai no Uta",
         artist: "yuika",
         cover: "/images/covers/17-sai.webp",
-        href: "https://music.apple.com/jp/album/1624492323?i=1624492730",
+        href: "https://music.youtube.com/watch?v=TLvMXOEXi_k",
       },
       {
         title: "JANE DOE",
         artist: "Kenshi Yonezu, Hikaru Utada",
         cover: "/images/covers/jane-doe.webp",
-        href: "https://music.apple.com/us/album/jane-doe/1840081735?i=1840081736",
+        href: "https://music.youtube.com/watch?v=sPLqsLsooJY",
       },
     ] satisfies Song[],
+    /** Gear without an `image` shows its name on the tile. */
     tried: [
       {
-        label: "IEMs, earbuds and headphones",
+        label: "IEMs",
         items: [
-          "KZ Castor",
-          "Simgot EW200",
-          "Simgot EW300",
-          "TINHIFI C3 MK II",
-          "7Hz Elua Ultra",
-          "TINHIFI C1",
-          "Truthear Pure",
-          "Hidizs MP145",
-          "Tangzu Wan'er Red Lion SG2",
-          "Juzear Defiant",
-          "Moondrop Nicebuds",
-          "Sivga M260",
-          "Logitech G Pro X",
-          "Sony WH-1000XM5",
-          "Audio-Technica ATH-R50x",
-          "Sennheiser HD 600",
-          "FiiO JT7",
-          "Kinera Wyvern Black",
+          { name: "KZ Castor", image: "/images/gear/kz-castor.webp" },
+          { name: "Simgot EW200", image: "/images/gear/simgot-ew200.webp" },
+          { name: "Simgot EW300", image: "/images/gear/simgot-ew300.webp" },
+          { name: "TINHIFI C3 MK II", image: "/images/gear/tinhifi-c3-mk-ii.webp" },
+          { name: "TINHIFI C1", image: "/images/gear/tinhifi-c1.webp" },
+          { name: "7Hz Elua Ultra", image: "/images/gear/7hz-elua-ultra.webp" },
+          { name: "Truthear Pure", image: "/images/gear/truthear-pure.webp" },
+          { name: "Hidizs MP145", image: "/images/gear/hidizs-mp145.webp" },
+          { name: "Tangzu Wan'er Red Lion SG2", image: "/images/gear/tangzu-waner-red-lion.webp" },
+          { name: "Juzear Defiant", image: "/images/gear/juzear-defiant.webp" },
+          { name: "Kinera Wyvern Black", image: "/images/gear/kinera-wyvern-black.webp" },
+        ],
+      },
+      {
+        label: "Headphones",
+        items: [
+          { name: "Sennheiser HD 600", image: "/images/gear/sennheiser-hd-600.webp" },
+          { name: "Audio-Technica ATH-R50x", image: "/images/gear/audio-technica-ath-r50x.webp" },
+          { name: "FiiO JT7", image: "/images/gear/fiio-jt7.webp" },
+          { name: "Sony WH-1000XM5", image: "/images/gear/sony-wh-1000xm5.webp" },
+          { name: "Logitech G Pro X", image: "/images/gear/logitech-g-pro-x.webp" },
+        ],
+      },
+      {
+        label: "Earbuds",
+        items: [
+          { name: "AFUL Polar Night", image: "/images/gear/aful-polar-night.webp" },
+          { name: "Moondrop Nicebuds", image: "/images/gear/moondrop-nicebuds.webp" },
+          { name: "Sivga M260", image: "/images/gear/sivga-m260.webp" },
         ],
       },
       {
         label: "DACs",
         items: [
-          "Crinear Protocol Micro",
-          "Moondrop Echo",
-          "FiiO Snowsky Melody",
-          "EPZ TP45 Pro",
-          "iBasso DC04 Ultra",
+          { name: "Crinear Protocol Micro", image: "/images/gear/crinear-protocol-micro.webp" },
+          { name: "Moondrop Echo", image: "/images/gear/moondrop-echo.webp" },
+          { name: "FiiO Snowsky Melody", image: "/images/gear/fiio-snowsky-melody.webp" },
+          { name: "iBasso DC04 Ultra", image: "/images/gear/ibasso-dc04-ultra.webp" },
+          { name: "EPZ TP45 Pro", image : "/images/gear/EPZ TP35 PRO.jpg" },
         ],
       },
-    ],
+    ] satisfies GearGroup[],
   },
 
   /** Five series: the first gets the large panel. */
@@ -178,7 +192,5 @@ export const hobbies = {
         height: 4160,
       },
     ] satisfies Photo[],
-    memes: "And the meme collection? Still growing.",
-    games: ["Pokémon", "Genshin Impact"],
   },
 };

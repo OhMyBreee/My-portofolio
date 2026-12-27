@@ -36,7 +36,7 @@ export function ProjectVisual({
       aria-label={visual.label}
       className="relative flex aspect-[4/3] items-center justify-center rounded-lg border border-white/10 bg-[radial-gradient(circle_at_30%_20%,rgb(249_115_22/0.14),transparent_60%)] bg-neutral-900 p-6"
     >
-      <AnimatedPipeline steps={visual.steps} />
+      <AnimatedPipeline steps={visual.steps.map((step) => step.label)} />
     </div>
   );
 }

@@ -27,7 +27,7 @@ Bryan Santosa's personal portfolio: Next.js 15 App Router, React 19, TypeScript,
 - **Case studies:** `src/app/projects/[slug]/page.tsx` is statically generated from `featuredProjects`. `params` is a promise. Absent optional fields are not rendered. `sitemap.ts` reads the same array.
 - **Layout:** `src/app/layout.tsx` renders the navbar, skip link, footer and site-wide motion helpers. Pages other than home build their metadata with `pageMetadata()` from `src/lib/metadata.ts`, so link previews match the page.
 - **Hero:** a giant name behind the cut-out photo `profile-cutout.png`, with a masked grid and pointer spotlight (`.hero-*` in `globals.css`). Stacked on small screens, overlapping from `lg`.
-- **`ProjectVisual`** shows an image, or an HTML step diagram (`kind: "pipeline"`) when there is no suitable picture.
+- **`ProjectVisual`** shows an image, or an HTML step diagram (`kind: "pipeline"`) when there is no suitable picture. On case study pages the diagram is `PipelineExplorer`, where each step opens its detail.
 - **Shared UI:** `src/components/ui/primitives.tsx` (`Container`, `Section`, `TextLink`, `Tags`, `buttonStyles`).
 - `@/*` maps to `src/*`. Pictures go in `public/images/`; the CV path is `site.cv`.
 
@@ -35,6 +35,7 @@ Bryan Santosa's personal portfolio: Next.js 15 App Router, React 19, TypeScript,
 
 - Tailwind v4 is configured in `src/app/globals.css`; there is no `tailwind.config`. Merge classes with `cn()` from `src/lib/utils.ts`.
 - Near-black background, white text. Orange only for links, buttons and small accents.
+- Body text is Geist. Display titles use Archivo (`font-display`), widened or condensed with `font-stretch-[…]`.
 - One container width (`max-w-5xl`), one radius (`rounded-lg`), 44px tap targets (`min-h-11`), body text at least 16px, WCAG AA contrast.
 - One `h1` per page, headings in order, no repeated ids, visible focus, no sideways scrolling from 360px up.
 

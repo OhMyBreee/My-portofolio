@@ -9,4 +9,5 @@ Read this before adding or changing an animation.
 - `spotlight-card` on a `relative` element gives it the pointer glow, driven by the single `SpotlightTracker` in the layout.
 - Rules in `globals.css` outside a layer beat Tailwind utilities. `.spotlight-card` sets its own `transition`, which must include `translate` for `hover:-translate-y-1` to ease.
 - Decorative layers with a negative `z-index` need `isolate` on their section, or the body background hides them.
+- `<html>` and `<body>` use `suppressHydrationWarning`, only because browser extensions add attributes there. Do not use it to hide a mismatch in our own code.
 - Keep motion short and subtle, and text readable over it.

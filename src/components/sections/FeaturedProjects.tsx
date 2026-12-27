@@ -25,7 +25,7 @@ export function FeaturedProjects() {
                   <p className="font-mono text-base text-neutral-400">
                     {String(index + 1).padStart(2, "0")} / {String(featuredProjects.length).padStart(2, "0")}
                   </p>
-                  <h3 className="mt-2 text-2xl font-semibold text-white sm:text-3xl">{project.title}</h3>
+                  <h3 className="mt-2 text-balance font-display text-2xl font-bold leading-tight text-white font-stretch-[110%] sm:text-3xl">{project.title}</h3>
                   <p className="mt-3 text-neutral-300">{project.summary}</p>
                 </BlurFade>
                 {project.stat && (

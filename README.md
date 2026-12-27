@@ -34,7 +34,7 @@ All text and links live in `src/content/`. You don't need to touch layout code.
 1. Put the file in `public/images/` (`.jpg`, `.png` or `.webp`).
 2. Reference it from the content file as `/images/<file-name>`, with its `width`, `height` and an `alt` text that describes what the picture shows.
    - For a featured project, set `visual` to `{ kind: "image", src, alt, width, height }`. Add `light: true` for a logo that needs a light background.
-   - Without a picture, use `{ kind: "pipeline", steps: [...], label }` to draw a simple step diagram instead.
+   - Without a picture, use `{ kind: "pipeline", steps: [{ label, detail }], label }` to draw a step diagram instead. Visitors can open each step's `detail` on the case study page.
 
 ### Replace the CV
 

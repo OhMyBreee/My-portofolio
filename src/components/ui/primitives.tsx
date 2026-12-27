@@ -53,7 +53,7 @@ export function Section({
           id={headingId}
           inView
           text={title}
-          className="mt-2 text-4xl font-semibold tracking-tight text-white sm:text-5xl"
+          className="mt-2 font-display text-4xl font-bold tracking-tight text-white font-stretch-[115%] sm:text-5xl"
         />
         <HeadingBar />
         {intro && (
