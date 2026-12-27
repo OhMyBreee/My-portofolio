@@ -3,14 +3,15 @@
 import { useRef } from "react";
 import { motion, useMotionValue, useReducedMotion, useSpring } from "motion/react";
 
+/** How far the child follows the pointer, from 0 to 1. */
+const STRENGTH = 0.3;
+
 /** Motion Primitives-style magnetic wrapper: the child leans toward the pointer. */
 export function Magnetic({
   children,
-  strength = 0.3,
   className,
 }: {
   children: React.ReactNode;
-  strength?: number;
   className?: string;
 }) {
   const ref = useRef<HTMLSpanElement>(null);
@@ -21,8 +22,8 @@ export function Magnetic({
   const onMove = (event: React.PointerEvent) => {
     if (reduce || event.pointerType === "touch" || !ref.current) return;
     const rect = ref.current.getBoundingClientRect();
-    x.set((event.clientX - (rect.left + rect.width / 2)) * strength);
-    y.set((event.clientY - (rect.top + rect.height / 2)) * strength);
+    x.set((event.clientX - (rect.left + rect.width / 2)) * STRENGTH);
+    y.set((event.clientY - (rect.top + rect.height / 2)) * STRENGTH);
   };
   const reset = () => {
     x.set(0);

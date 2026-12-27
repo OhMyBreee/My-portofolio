@@ -1,7 +1,6 @@
 "use client";
 
-import { Fragment } from "react";
-import { useRef } from "react";
+import { Fragment, useRef } from "react";
 import { motion } from "motion/react";
 import { useReveal } from "./useReveal";
 

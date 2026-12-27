@@ -2,8 +2,13 @@
 
 import { useEffect, useRef } from "react";
 
+const COLOR = "#fb923c";
+const COUNT = 8;
+const RADIUS = 22;
+const DURATION = 420;
+
 /** React Bits-style click spark: small orange sparks burst from each click. */
-export function ClickSpark({ color = "#fb923c", count = 8, radius = 22, duration = 420 }) {
+export function ClickSpark() {
   const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -25,13 +30,13 @@ export function ClickSpark({ color = "#fb923c", count = 8, radius = 22, duration
 
     const draw = (now: number) => {
       ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
-      sparks = sparks.filter((s) => now - s.start < duration);
+      sparks = sparks.filter((s) => now - s.start < DURATION);
       for (const s of sparks) {
-        const t = (now - s.start) / duration;
+        const t = (now - s.start) / DURATION;
         const eased = 1 - Math.pow(1 - t, 3);
-        const d = eased * radius;
+        const d = eased * RADIUS;
         const len = 10 * (1 - eased);
-        ctx.strokeStyle = color;
+        ctx.strokeStyle = COLOR;
         ctx.lineWidth = 2;
         ctx.beginPath();
         ctx.moveTo(s.x + d * Math.cos(s.angle), s.y + d * Math.sin(s.angle));
@@ -44,8 +49,8 @@ export function ClickSpark({ color = "#fb923c", count = 8, radius = 22, duration
     const onClick = (event: MouseEvent) => {
       if (event.detail === 0) return; // keyboard-triggered clicks
       const now = performance.now();
-      for (let i = 0; i < count; i++) {
-        sparks.push({ x: event.clientX, y: event.clientY, angle: (2 * Math.PI * i) / count, start: now });
+      for (let i = 0; i < COUNT; i++) {
+        sparks.push({ x: event.clientX, y: event.clientY, angle: (2 * Math.PI * i) / COUNT, start: now });
       }
       if (!frame) frame = requestAnimationFrame(draw);
     };
@@ -58,7 +63,7 @@ export function ClickSpark({ color = "#fb923c", count = 8, radius = 22, duration
       window.removeEventListener("resize", resize);
       window.removeEventListener("click", onClick);
     };
-  }, [color, count, radius, duration]);
+  }, []);
 
   return (
     <canvas

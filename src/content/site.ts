@@ -18,7 +18,6 @@ export const site = {
   intro:
     "Computer Science student at BINUS University working on language and computer vision projects, with a background in design.",
   location: "Jakarta and Tangerang Selatan, Indonesia",
-  graduation: "June 2027",
   photo: {
     src: "/images/profile-cutout.png",
     alt: "Bryan laughing with one hand over his eyes, wearing a cream and orange varsity jacket over a black T-shirt.",

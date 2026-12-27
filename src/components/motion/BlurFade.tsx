@@ -9,14 +9,12 @@ export function BlurFade({
   children,
   className,
   delay = 0,
-  y = 16,
   as = "div",
 }: {
   children: React.ReactNode;
   className?: string;
   delay?: number;
-  y?: number;
-  as?: "div" | "li" | "section" | "article";
+  as?: "div" | "li" | "section";
 }) {
   const ref = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
@@ -26,7 +24,7 @@ export function BlurFade({
     <Component
       ref={ref as never}
       className={className}
-      initial={{ opacity: 0, y, filter: "blur(8px)" }}
+      initial={{ opacity: 0, y: 16, filter: "blur(8px)" }}
       animate={shown ? { opacity: 1, y: 0, filter: "blur(0px)" } : undefined}
       transition={
         instant

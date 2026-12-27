@@ -43,7 +43,7 @@ export default function HobbiesPage() {
   const { audio, anime, films, games, life } = hobbies;
 
   return (
-    <div className="hobbies overflow-hidden">
+    <div className="overflow-hidden">
       {/* ---------- Cover ---------- */}
       <section aria-labelledby="hobbies-heading" className="relative isolate min-h-[88svh] overflow-hidden pt-16">
         <div aria-hidden="true" className="speedlines absolute inset-0 -z-10" />
@@ -150,7 +150,7 @@ export default function HobbiesPage() {
       <section aria-labelledby="anime-heading" className="relative border-t border-white/10 py-24 sm:py-32">
         <Container>
           <MangaHeading id="anime-heading" jp="アニメ" kicker="Chapter 02 · Anime" title="Series I love" />
-          <ul className="manga-page mt-14 grid grid-cols-2 gap-3 sm:grid-cols-6 sm:gap-4">
+          <ul className="mt-14 grid grid-cols-2 gap-3 sm:grid-cols-6 sm:gap-4">
             {anime.map((show, i) => (
               <BlurFade
                 as="li"

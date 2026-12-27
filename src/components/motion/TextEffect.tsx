@@ -10,7 +10,7 @@ import { useReveal } from "./useReveal";
  */
 export function TextEffect({
   text,
-  as = "p",
+  as,
   className,
   delay = 0,
   stagger = 0.06,
@@ -18,7 +18,7 @@ export function TextEffect({
   id,
 }: {
   text: string;
-  as?: "h1" | "h2" | "h3" | "p";
+  as: "h1" | "h2";
   className?: string;
   delay?: number;
   stagger?: number;

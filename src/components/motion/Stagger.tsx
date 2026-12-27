@@ -8,12 +8,10 @@ import { useReveal } from "./useReveal";
 export function StaggerList({
   children,
   className,
-  stagger = 0.05,
   label,
 }: {
   children: React.ReactNode;
   className?: string;
-  stagger?: number;
   label?: string;
 }) {
   const ref = useRef<HTMLUListElement>(null);
@@ -25,7 +23,7 @@ export function StaggerList({
       className={className}
       initial="hidden"
       animate={shown ? "visible" : "hidden"}
-      variants={{ hidden: {}, visible: { transition: instant ? {} : { staggerChildren: stagger } } }}
+      variants={{ hidden: {}, visible: { transition: instant ? {} : { staggerChildren: 0.05 } } }}
     >
       {children}
     </motion.ul>

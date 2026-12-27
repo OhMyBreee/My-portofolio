@@ -46,7 +46,6 @@ export const hobbies = {
   life: [
     {
       title: "Badminton",
-      jp: "バドミントン",
       src: "/images/badminton.jpeg",
       alt: "About seventeen friends posing together on a green indoor badminton court, some holding rackets.",
       width: 4080,
@@ -54,7 +53,6 @@ export const hobbies = {
     },
     {
       title: "Negotiating with cats",
-      jp: "ねこ",
       src: "/images/cat.jpeg",
       alt: "A young ginger cat sitting against a textured wall in the sun, head tilted.",
       width: 1200,
@@ -62,7 +60,6 @@ export const hobbies = {
     },
     {
       title: "Canelés, Kaori's favourite in Your Lie in April",
-      jp: "カヌレ",
       src: "/images/canele.jpeg",
       alt: "A tray of dark caramelised canelés on a bakery shelf, with a handwritten Classic Canelé label.",
       width: 3120,
