@@ -11,8 +11,7 @@ Bryan Santosa's personal portfolio: Next.js 15 App Router, React 19, TypeScript,
 ## Read first when working on
 
 - Copy, facts, links, projects or pictures: `docs/content-facts.md`
-- The `/hobbies` page: `docs/hobbies.md`
-- Audio gear or the 3D IEM: `docs/audio.md`
+- The `/hobbies` page: `docs/hobbies.md`, then the section file: `docs/audio.md`, `docs/anime.md`, `docs/badminton.md` or `docs/slice-of-life.md`
 - Animations: `docs/motion.md`
 
 ## Commands
