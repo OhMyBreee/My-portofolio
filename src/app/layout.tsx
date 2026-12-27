@@ -49,9 +49,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="scroll-pt-16">
+    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} scroll-pt-16`}>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} bg-neutral-950 text-base text-neutral-200 antialiased`}
+        className="bg-neutral-950 text-base text-neutral-200 antialiased"
       >
         <a
           href="#main"

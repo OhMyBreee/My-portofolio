@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import { useReveal } from "./useReveal";
 
 /** Motion Primitives AnimatedGroup-style list: children pop in one after another. */
@@ -33,12 +33,11 @@ export function StaggerList({
 }
 
 export function StaggerItem({ children, className }: { children: React.ReactNode; className?: string }) {
-  const reduce = useReducedMotion();
   return (
     <motion.li
       className={className}
       variants={{
-        hidden: reduce ? { opacity: 0 } : { opacity: 0, y: 10, scale: 0.92 },
+        hidden: { opacity: 0, y: 10, scale: 0.92 },
         visible: { opacity: 1, y: 0, scale: 1, transition: { type: "spring", stiffness: 320, damping: 22 } },
       }}
     >

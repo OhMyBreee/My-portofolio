@@ -2,12 +2,11 @@
 
 import { Fragment } from "react";
 import { useRef } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import { useReveal } from "./useReveal";
 
 /** Pipeline steps that light up one after another, joined by connectors with a travelling dot. */
 export function AnimatedPipeline({ steps }: { steps: string[] }) {
-  const reduce = useReducedMotion();
   const ref = useRef<HTMLOListElement>(null);
   const { shown } = useReveal(ref);
   return (
@@ -24,7 +23,7 @@ export function AnimatedPipeline({ steps }: { steps: string[] }) {
           <motion.li
             className="w-full"
             variants={{
-              hidden: reduce ? { opacity: 0 } : { opacity: 0, x: index % 2 ? 16 : -16, filter: "blur(6px)" },
+              hidden: { opacity: 0, x: index % 2 ? 16 : -16, filter: "blur(6px)" },
               visible: { opacity: 1, x: 0, filter: "blur(0px)", transition: { duration: 0.45 } },
             }}
           >
@@ -36,7 +35,7 @@ export function AnimatedPipeline({ steps }: { steps: string[] }) {
           {index < steps.length - 1 && (
             <motion.li
               className="flow-line my-1"
-              style={{ animationDelay: `${index * 0.3}s` }}
+              style={{ "--flow-delay": `${index * 0.3}s` } as React.CSSProperties}
               variants={{ hidden: { opacity: 0, scaleY: 0 }, visible: { opacity: 1, scaleY: 1 } }}
             />
           )}

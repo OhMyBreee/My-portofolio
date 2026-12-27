@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { IemModel } from "@/components/hobbies/IemModel";
 import { BlurFade } from "@/components/motion/BlurFade";
@@ -6,12 +5,13 @@ import { PhotoStack } from "@/components/motion/PhotoStack";
 import { TextEffect } from "@/components/motion/TextEffect";
 import { Container } from "@/components/ui/primitives";
 import { hobbies } from "@/content/hobbies";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Outside work",
   description: "Badminton, IEMs, anime, Japanese music, games and cats: what I do outside work.",
-  alternates: { canonical: "/hobbies" },
-};
+  path: "/hobbies",
+});
 
 /** Section heading in manga style: a big Japanese word behind an English title. */
 function MangaHeading({ id, jp, title, kicker }: { id: string; jp: string; title: string; kicker: string }) {

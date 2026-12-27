@@ -173,7 +173,7 @@
   --sx: 50%;
   --sy: -200px;
   isolation: isolate;
-  transition: border-color 200ms ease, transform 200ms ease;
+  transition: border-color 200ms ease, translate 200ms ease;
 }
 .spotlight-card::before,
 .spotlight-card::after {
@@ -284,6 +284,7 @@
   }
   .flow-line::after {
     animation: flow 1.6s ease-in infinite;
+    animation-delay: var(--flow-delay, 0s);
   }
 }
 

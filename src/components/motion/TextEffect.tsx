@@ -32,15 +32,6 @@ export function TextEffect({
   const words = text.split(" ");
   const visible = !inView || shown;
 
-  if (reduce) {
-    const Static = as;
-    return (
-      <Static id={id} className={className}>
-        {text}
-      </Static>
-    );
-  }
-
   return (
     <Component
       ref={ref as never}
@@ -51,7 +42,7 @@ export function TextEffect({
       animate={visible ? "visible" : "hidden"}
       variants={{
         hidden: {},
-        visible: { transition: instant ? {} : { staggerChildren: stagger, delayChildren: delay } },
+        visible: { transition: instant || reduce ? {} : { staggerChildren: stagger, delayChildren: delay } },
       }}
     >
       {words.map((word, i) => (
@@ -65,7 +56,7 @@ export function TextEffect({
               opacity: 1,
               y: 0,
               filter: "blur(0px)",
-              transition: { duration: 0.5, ease: [0.21, 0.6, 0.35, 1] },
+              transition: { duration: reduce ? 0 : 0.5, ease: [0.21, 0.6, 0.35, 1] },
             },
           }}
         >

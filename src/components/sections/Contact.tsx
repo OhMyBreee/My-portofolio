@@ -20,7 +20,7 @@ export function Contact() {
       kicker="07 — Contact"
       title="Contact"
       intro={`I'm based in ${site.location}. Email is the fastest way to reach me.`}
-      className="overflow-hidden"
+      className="isolate overflow-hidden"
     >
       <div
         aria-hidden="true"
@@ -30,7 +30,7 @@ export function Contact() {
         <div className="flex flex-wrap items-center gap-3">
           <a
             href={`mailto:${site.links.email}`}
-            className="group inline-flex min-h-11 items-center gap-3 break-all text-2xl font-semibold text-white sm:text-4xl"
+            className="group inline-flex min-h-11 items-center gap-3 break-all text-xl font-semibold text-white sm:text-4xl"
           >
             <Mail aria-hidden="true" className="h-7 w-7 shrink-0 text-orange-400 sm:h-9 sm:w-9" />
             <span className="bg-gradient-to-r from-orange-400 to-amber-300 bg-[length:0%_2px] bg-left-bottom bg-no-repeat pb-1 transition-[background-size] duration-500 group-hover:bg-[length:100%_2px]">

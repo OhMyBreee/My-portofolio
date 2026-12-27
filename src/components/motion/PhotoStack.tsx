@@ -28,7 +28,7 @@ export function PhotoStack({ photos }: { photos: Photo[] }) {
           className="last:col-span-2 last:mx-auto last:w-1/2 sm:last:col-span-1 sm:last:w-auto"
           style={{ zIndex: photos.length - i }}
           variants={{
-            hidden: reduce ? { opacity: 0 } : { opacity: 0, y: 40, rotate: 0, scale: 0.9 },
+            hidden: { opacity: 0, y: 40, rotate: 0, scale: 0.9 },
             visible: {
               opacity: 1,
               y: 0,

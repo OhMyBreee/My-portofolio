@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   motion,
   useAnimationFrame,
@@ -37,9 +37,14 @@ export function IemModel({ label }: { label: string }) {
     rotY.set(rotY.get() + delta * 0.02);
   });
 
+  const clearResume = () => {
+    if (resume.current) clearTimeout(resume.current);
+  };
+  useEffect(() => clearResume, []);
+
   const pause = () => {
     idle.current = false;
-    if (resume.current) clearTimeout(resume.current);
+    clearResume();
     resume.current = setTimeout(() => (idle.current = true), 2500);
   };
 
@@ -47,6 +52,7 @@ export function IemModel({ label }: { label: string }) {
     e.currentTarget.setPointerCapture(e.pointerId);
     drag.current = { x: e.clientX, y: e.clientY };
     idle.current = false;
+    clearResume();
     setGrabbing(true);
   };
   const onMove = (e: React.PointerEvent) => {
@@ -88,7 +94,7 @@ export function IemModel({ label }: { label: string }) {
       onPointerMove={onMove}
       onPointerUp={onUp}
       onPointerCancel={onUp}
-      className={`relative mx-auto flex h-[380px] w-full max-w-[420px] touch-none select-none items-center justify-center rounded-lg [perspective:900px] ${grabbing ? "cursor-grabbing" : "cursor-grab"}`}
+      className={`relative mx-auto flex h-[380px] w-full max-w-[420px] touch-pan-y select-none items-center justify-center rounded-lg [perspective:900px] ${grabbing ? "cursor-grabbing" : "cursor-grab"}`}
     >
       <div aria-hidden="true" className="absolute bottom-10 h-6 w-48 rounded-[50%] bg-orange-500/30 blur-xl" />
       <motion.div

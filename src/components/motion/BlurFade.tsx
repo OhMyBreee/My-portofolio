@@ -26,7 +26,7 @@ export function BlurFade({
     <Component
       ref={ref as never}
       className={className}
-      initial={reduce ? { opacity: 0 } : { opacity: 0, y, filter: "blur(8px)" }}
+      initial={{ opacity: 0, y, filter: "blur(8px)" }}
       animate={shown ? { opacity: 1, y: 0, filter: "blur(0px)" } : undefined}
       transition={
         instant

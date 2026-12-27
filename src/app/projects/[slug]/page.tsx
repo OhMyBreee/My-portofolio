@@ -8,6 +8,7 @@ import { TextEffect } from "@/components/motion/TextEffect";
 import { TiltCard } from "@/components/motion/TiltCard";
 import { Container, Tags, TextLink } from "@/components/ui/primitives";
 import { featuredProjects } from "@/content/projects";
+import { pageMetadata } from "@/lib/metadata";
 
 type Params = Promise<{ slug: string }>;
 
@@ -21,16 +22,11 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const { slug } = await params;
   const project = featuredProjects.find((p) => p.slug === slug);
   if (!project) return {};
-  return {
+  return pageMetadata({
     title: project.title,
     description: project.summary,
-    alternates: { canonical: `/projects/${project.slug}` },
-    openGraph: {
-      title: project.title,
-      description: project.summary,
-      url: `/projects/${project.slug}`,
-    },
-  };
+    path: `/projects/${project.slug}`,
+  });
 }
 
 function Block({ title, children }: { title: string; children: React.ReactNode }) {
