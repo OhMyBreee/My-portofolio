@@ -32,6 +32,7 @@ export function About() {
           <BlurFade delay={0.2}>
             <Link
               href="/hobbies"
+              prefetch={false}
               className="spotlight-card group relative mt-4 flex items-center gap-4 rounded-lg border border-white/10 bg-neutral-900/50 p-5"
             >
               <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-orange-500/15 text-orange-400 transition-transform duration-300 group-hover:rotate-[-10deg] group-hover:scale-110">

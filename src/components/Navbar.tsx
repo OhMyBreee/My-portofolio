@@ -6,7 +6,7 @@ import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/
 import { Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-export type NavLink = { href: string; label: string };
+export type NavLink = { href: string; label: string; prefetch?: boolean };
 
 export function Navbar({ name, links }: { name: string; links: NavLink[] }) {
   const [open, setOpen] = useState(false);
@@ -64,6 +64,7 @@ export function Navbar({ name, links }: { name: string; links: NavLink[] }) {
               )}
               <Link
                 href={link.href}
+                prefetch={link.prefetch}
                 onPointerEnter={() => setHovered(link.href)}
                 onFocus={() => setHovered(link.href)}
                 onBlur={() => setHovered(null)}
@@ -110,6 +111,7 @@ export function Navbar({ name, links }: { name: string; links: NavLink[] }) {
             >
               <Link
                 href={link.href}
+                prefetch={link.prefetch}
                 onClick={() => setOpen(false)}
                 className="flex min-h-11 items-center text-lg text-neutral-200 hover:text-orange-400"
               >

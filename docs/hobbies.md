@@ -8,6 +8,7 @@ Read this before changing `/hobbies`. Then read the file for the section you are
 - Page: `src/app/hobbies/page.tsx`. Sections: `src/components/hobbies/`. Content: `src/content/hobbies.ts`. Styles: `src/app/hobbies/hobbies.css`, loaded only on this page.
 - Order: intro, Audio, Anime, Badminton, Slice of Life. Section ids: `#audio`, `#anime`, `#badminton`, `#slice-of-life`.
 - Linked from the main navigation and the "Outside work" card in About.
+- Links to this page turn prefetching off, so its large Japanese font does not load on the other pages.
 
 ## Design rules
 

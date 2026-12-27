@@ -68,10 +68,11 @@ export const site = {
   ] satisfies SkillGroup[],
 };
 
+/** `prefetch: false` keeps the fonts and styles of /hobbies from loading on every other page. */
 export const navLinks = [
   { href: "/#projects", label: "Projects" },
   { href: "/#experience", label: "Experience" },
   { href: "/#about", label: "About" },
-  { href: "/hobbies", label: "Hobbies" },
+  { href: "/hobbies", label: "Hobbies", prefetch: false },
   { href: "/#contact", label: "Contact" },
 ];
